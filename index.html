@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialGraphy App Store 上架飞轮工作台</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="tab-screenshots-active">
+    <!-- Top Navigation Tabs -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <span class="nav-logo">🚀</span>
+            <div class="nav-title-group">
+                <h1>SocialGraphy</h1>
+                <span class="nav-badge">上架飞轮工作台</span>
+            </div>
+        </div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="screenshots">
+                <span class="tab-icon">🎨</span> 截图制作器
+            </button>
+            <button class="tab-btn" data-tab="metadata">
+                <span class="tab-icon">✍️</span> 元数据与 ASO
+            </button>
+            <button class="tab-btn" data-tab="checklist">
+                <span class="tab-icon">✅</span> 上架清单与合规
+            </button>
+        </div>
+        <div class="nav-actions">
+            <button class="btn-ghost" id="btn-toggle-theme" title="切换深/浅色模式">☀️ 浅色模式</button>
+            <button class="btn-ghost" id="btn-export-draft" title="导出草稿备份">💾 备份草稿</button>
+            <button class="btn-ghost" id="btn-import-draft" title="导入草稿备份">📂 导入草稿</button>
+            <input type="file" id="draft-file-input" accept=".json" style="display: none;">
+        </div>
+    </nav>
+
+    <div class="app-container">
+        
+        <!-- ==================== SIDEBAR PANELS ==================== -->
+        <aside class="sidebar">
+            
+            <!-- Tab 1: Screenshots Controls -->
+            <div class="sidebar-panel active" id="panel-screenshots">
+                <div class="sidebar-header-compact">
+                    <h2>上架截图配置</h2>
+                    <p>管理 App Store 手机渲染图的外观与宣传文案</p>
+                </div>
+                <div class="control-sections">
+                    <!-- Preset Section -->
+                    <section class="control-section">
+                        <h3><span class="num">1</span> 预设模板</h3>
+                        <div class="preset-grid">
+                            <button class="btn-preset active" data-preset="1">
+                                <span class="preset-name">星轨人际</span>
+                                <span class="preset-desc">可视化宇宙社交圈</span>
+                            </button>
+                            <button class="btn-preset" data-preset="2">
+                                <span class="preset-name">时空信箱</span>
+                                <span class="preset-desc">未来到达的信件</span>
+                            </button>
+                            <button class="btn-preset" data-preset="3">
+                                <span class="preset-name">温情卡片</span>
+                                <span class="preset-desc">人际深度评估记录</span>
+                            </button>
+                            <button class="btn-preset" data-preset="4">
+                                <span class="preset-name">纪念日程</span>
+                                <span class="preset-desc">心愿清单与备忘</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Text Content Section -->
+                    <section class="control-section">
+                        <h3><span class="num">2</span> 宣传文案</h3>
+                        <div class="form-group">
+                            <label for="input-title">主标题 (建议 8-12 字)</label>
+                            <input type="text" id="input-title" placeholder="输入主标题...">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-subtitle">副标题 (建议 15-25 字)</label>
+                            <textarea id="input-subtitle" rows="2" placeholder="输入副标题..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-title-color">标题颜色</label>
+                                <input type="color" id="input-title-color" value="#FFFFFF">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-sub-color">副标题颜色</label>
+                                <input type="color" id="input-sub-color" value="#8BAFBA">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>文案位置</label>
+                            <div class="toggle-group">
+                                <label class="toggle-btn">
+                                    <input type="radio" name="text-position" value="top" checked>
+                                    <span>靠上</span>
+                                </label>
+                                <label class="toggle-btn">
+                                    <input type="radio" name="text-position" value="bottom">
+                                    <span>靠下</span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Background Section -->
+                    <section class="control-section">
+                        <h3><span class="num">3</span> 背景美化</h3>
+                        <div class="gradient-presets">
+                            <button class="grad-dot active" data-grad="cosmic" style="background: linear-gradient(135deg, #07131B, #1B3541, #0c1821)" title="深邃宇宙"></button>
+                            <button class="grad-dot" data-grad="sunset" style="background: linear-gradient(135deg, #16112c, #3b1d31, #180d21)" title="星际落日"></button>
+                            <button class="grad-dot" data-grad="cyan" style="background: linear-gradient(135deg, #05161c, #0d383b, #041014)" title="碧海极光"></button>
+                            <button class="grad-dot" data-grad="aurora" style="background: linear-gradient(135deg, #091916, #123d30, #081411)" title="极地幽绿"></button>
+                            <button class="grad-dot" data-grad="dark" style="background: linear-gradient(135deg, #0b0c10, #1f2833, #0b0c10)" title="极简暗黑"></button>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bg-color-1">渐变起点</label>
+                                <input type="color" id="bg-color-1" value="#07131B">
+                            </div>
+                            <div class="form-group">
+                                <label for="bg-color-2">渐变终点</label>
+                                <input type="color" id="bg-color-2" value="#1B3541">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="toggle-stars" checked>
+                                <span>微弱星光点缀</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="toggle-glow" checked>
+                                <span>设备后发光光晕</span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Device Mockup Section -->
+                    <section class="control-section">
+                        <h3><span class="num">4</span> 手机边框</h3>
+                        <div class="form-group">
+                            <label for="device-color">边框材质颜色</label>
+                            <select id="device-color">
+                                <option value="titanium-black">钛金属黑</option>
+                                <option value="titanium-silver" selected>钛金属银</option>
+                                <option value="titanium-gold">钛金属金</option>
+                                <option value="titanium-blue">钛金属蓝</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="device-scale">设备大小缩放 (<span id="scale-val">76%</span>)</label>
+                            <input type="range" id="device-scale" min="50" max="100" value="76">
+                        </div>
+                        <div class="form-group">
+                            <label for="device-y-offset">设备垂直位移 (<span id="y-val">120</span>)</label>
+                            <input type="range" id="device-y-offset" min="-300" max="300" value="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="device-rotate">设备旋转倾角 (<span id="rotate-val">0°</span>)</label>
+                            <input type="range" id="device-rotate" min="-25" max="25" value="0">
+                        </div>
+                    </section>
+
+                    <!-- Select Screenshot Section -->
+                    <section class="control-section">
+                        <h3><span class="num">5</span> 选择应用屏幕图片</h3>
+                        <div class="screenshot-pool" id="screenshot-pool">
+                            <!-- Rendered dynamically by JavaScript -->
+                        </div>
+                        <div class="file-upload-wrapper">
+                            <button class="btn-secondary" onclick="document.getElementById('file-input').click()">
+                                📂 上传我的自定义截图
+                            </button>
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                        </div>
+                    </section>
+
+                    <!-- Resolution & Export -->
+                    <section class="control-section export-section">
+                        <h3><span class="num">6</span> 导出截图</h3>
+                        <div class="form-group">
+                            <label for="export-resolution">上架尺寸</label>
+                            <select id="export-resolution">
+                                <option value="6.7" selected>iPhone 6.7 英寸 (1290 x 2796) - 推荐</option>
+                                <option value="6.5">iPhone 6.5 英寸 (1242 x 2688)</option>
+                                <option value="5.5">iPhone 5.5 英寸 (1242 x 2208) - 经典必备</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" id="btn-export">
+                            📥 下载当前截图 (PNG)
+                        </button>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Tab 2: Metadata Controls -->
+            <div class="sidebar-panel" id="panel-metadata">
+                <div class="sidebar-header-compact">
+                    <h2>元数据配置工作台</h2>
+                    <p>编写 App Store 展示的文本信息并进行 ASO 优化</p>
+                </div>
+                <div class="control-sections">
+                    <section class="control-section">
+                        <h3>应用核心显示元数据</h3>
+                        
+                        <div class="form-group">
+                            <div class="label-with-count">
+                                <label for="meta-app-name">应用名称 (AppName)</label>
+                                <span class="counter" id="cnt-app-name">0 / 30</span>
+                            </div>
+                            <input type="text" id="meta-app-name" maxlength="50" placeholder="例如：SocialGraphy - 宇宙社交星轨">
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-with-count">
+                                <label for="meta-subtitle">副标题 (Subtitle)</label>
+                                <span class="counter" id="cnt-subtitle">0 / 30</span>
+                            </div>
+                            <input type="text" id="meta-subtitle" maxlength="50" placeholder="例如：基于沟通频次的可视化社交网">
+                        </div>
+                    </section>
+
+                    <section class="control-section">
+                        <h3>ASO 关键词优化</h3>
+                        <div class="form-group">
+                            <div class="label-with-count">
+                                <label for="meta-keywords">ASO 关键词 (逗号分隔)</label>
+                                <span class="counter" id="cnt-keywords">0 / 100 字节</span>
+                            </div>
+                            <input type="text" id="meta-keywords" placeholder="例如：人际关系,社交星轨,通讯录,时间胶囊,纪念日,CRM">
+                            <p class="input-tip">使用**英文逗号**隔开。去重和无效词分析会在下方展示。</p>
+                        </div>
+                        <div class="aso-analyzer" id="aso-analyzer">
+                            <!-- Rendered dynamically: repeated words alerts -->
+                        </div>
+                    </section>
+
+                    <section class="control-section">
+                        <h3>详情页介绍文案</h3>
+                        <div class="form-group">
+                            <div class="label-with-count">
+                                <label for="meta-promo">宣传文本 (Promotional Text)</label>
+                                <span class="counter" id="cnt-promo">0 / 170</span>
+                            </div>
+                            <textarea id="meta-promo" rows="3" maxlength="200" placeholder="显示在App Store介绍顶部，修改无需重新提交版本审核..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <div class="label-with-count">
+                                <label for="meta-desc">应用描述 (Description)</label>
+                                <span class="counter" id="cnt-desc">0 / 4000</span>
+                            </div>
+                            <textarea id="meta-desc" rows="8" placeholder="详细向用户介绍App的核心卖点、操作流程以及订阅声明..."></textarea>
+                        </div>
+                    </section>
+
+                    <section class="control-section">
+                        <h3>链接与资质 (必填)</h3>
+                        <div class="form-group">
+                            <label for="meta-support">技术支持网址 (Support URL)</label>
+                            <input type="url" id="meta-support" placeholder="例如：https://github.com/yourname/socialgraphy/issues">
+                        </div>
+                        <div class="form-group">
+                            <label for="meta-privacy">隐私政策网址 (Privacy URL)</label>
+                            <input type="url" id="meta-privacy" placeholder="例如：https://yourdomain.com/socialgraphy-privacy.html">
+                        </div>
+                    </section>
+
+                    <section class="control-section">
+                        <h3>审核及演示信息</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="meta-demo-user">审核测试账号</label>
+                                <input type="text" id="meta-demo-user" placeholder="Demo 账号">
+                            </div>
+                            <div class="form-group">
+                                <label for="meta-demo-pass">测试账号密码</label>
+                                <input type="text" id="meta-demo-pass" placeholder="Demo 密码">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="meta-notes">审核备注说明</label>
+                            <textarea id="meta-notes" rows="3" placeholder="例如：该测试账号已预填了一些行星联系人与时空信件以供快速测试..."></textarea>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Tab 3: Checklist Controls -->
+            <div class="sidebar-panel" id="panel-checklist">
+                <div class="sidebar-header-compact">
+                    <h2>上架全流程 Checklist</h2>
+                    <p>按步骤打勾跟进，让每次发布都万无一失</p>
+                </div>
+                <div class="control-sections">
+                    <section class="control-section">
+                        <h3>🚀 第一阶段：Xcode 编译与打包</h3>
+                        <ul class="checklist-items">
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="xcode-1">
+                                    <span>确认版本号和 Build 号均已增加 (如 1.0.0, Build 1)</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="xcode-2">
+                                    <span>核对 Bundle Identifier 和 App Store Connect 保持一致</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="xcode-3">
+                                    <span>检查 `Assets.xcassets` 中的 AppIcon 是否完整，1024x1024 无圆角图已就位</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="xcode-4">
+                                    <span>清理冗余资源并运行 Archive 成功</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="xcode-5">
+                                    <span>进行 Validate App 校验通过，并上传至 App Store Connect (Distribute)</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="control-section">
+                        <h3>🌐 第二阶段：App Store Connect 填写</h3>
+                        <ul class="checklist-items">
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="asc-1">
+                                    <span>新建应用版本号（与 Xcode 打包保持一致）</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="asc-2">
+                                    <span>复制并粘贴“元数据工作台”中准备好的标题、副标题、关键词和描述</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="asc-3">
+                                    <span>上传在第一步生成的 6.7 英寸和 6.5 英寸的高清营销截图</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="asc-4">
+                                    <span>填写技术支持网址 (Support URL) 与隐私政策链接</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="asc-5">
+                                    <span>在“构建版本”一栏勾选已处理完毕的 IPA 包</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="asc-6">
+                                    <span>设置 App 的年龄分级 (Age Rating) 问卷</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="asc-7">
+                                    <span>如果集成了 CloudKit 服务，需设定 App 隐私回答（“不收集任何用户隐私数据”）</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section class="control-section">
+                        <h3>🔑 第三阶段：提审与测试</h3>
+                        <ul class="checklist-items">
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="test-1">
+                                    <span>填写可用的审核测试账号与密码 (演示登录)</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="test-2">
+                                    <span>在审核备注中写明测试流程</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="test-3">
+                                    <span>（可选）如包含复杂内购，确认内购项也同步提交审核，并在此上传屏幕演示视频</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" data-task="test-4">
+                                    <span>点击右上角的“提交以供审核 (Submit for Review)”按钮</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+            
+        </aside>
+
+        <!-- ==================== PREVIEW PANES ==================== -->
+        
+        <!-- Tab 1 Preview: Live Canvas -->
+        <main class="preview-pane active" id="preview-panel-screenshots">
+            <div class="preview-header">
+                <h2>营销截图实时预览</h2>
+                <div class="preview-actions">
+                    <span class="resolution-tag" id="preview-res-tag">1290 × 2796 px</span>
+                    <span class="scale-tag">iPhone 6.7" 模板</span>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="screenshot-canvas" width="1290" height="2796"></canvas>
+            </div>
+            
+            <div class="preview-tips">
+                <p>提示：左侧属性实时修改将重新渲染 Canvas。点击底部的「下载当前截图」导出标准上架图片。</p>
+            </div>
+        </main>
+
+        <!-- Tab 2 Preview: App Store Mockup -->
+        <main class="preview-pane" id="preview-panel-metadata">
+            <div class="preview-header">
+                <h2>App Store 详情页视觉效果模拟</h2>
+                <div class="preview-actions">
+                    <span class="resolution-tag" style="background:rgba(235,94,40,0.1); border-color:rgba(235,94,40,0.3); color:#eb5e28;">iOS 17 风格模拟</span>
+                    <span class="scale-tag">实时渲染渲染效果</span>
+                </div>
+            </div>
+            
+            <div class="mockup-scroll-container">
+                <!-- App Store Phone Mockup Shell -->
+                <div class="iphone-shell">
+                    <div class="iphone-screen">
+                        <!-- App Store Page Content -->
+                        <div class="store-app-page">
+                            
+                            <!-- Search Result Mockup Card -->
+                            <div class="store-section search-result-card">
+                                <span class="mock-section-title">搜索结果卡片模拟</span>
+                                <div class="search-card-content">
+                                    <div class="search-card-icon" style="background-image: url('images/icon.png');"></div>
+                                    <div class="search-card-meta">
+                                        <h4 class="mock-bind-appname">SocialGraphy</h4>
+                                        <p class="mock-bind-subtitle">宇宙人际社交星轨</p>
+                                        <div class="search-card-stars">★★★★★ 4.8</div>
+                                    </div>
+                                    <button class="mock-btn-get">获取</button>
+                                </div>
+                            </div>
+
+                            <hr class="store-divider">
+
+                            <!-- App Page Header -->
+                            <div class="store-header">
+                                <div class="store-icon" style="background-image: url('images/icon.png');"></div>
+                                <div class="store-title-group">
+                                    <h3 class="mock-bind-appname">SocialGraphy</h3>
+                                    <p class="mock-bind-subtitle">宇宙人际社交星轨</p>
+                                    <div class="store-cta-row">
+                                        <button class="btn-store-get">获取</button>
+                                        <button class="btn-store-share">•••</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Badges Bar -->
+                            <div class="store-badges-bar">
+                                <div class="badge-item">
+                                    <span class="badge-top">4.8 ★</span>
+                                    <span class="badge-bottom">98 个评分</span>
+                                </div>
+                                <div class="badge-item">
+                                    <span class="badge-top">12+</span>
+                                    <span class="badge-bottom">年龄</span>
+                                </div>
+                                <div class="badge-item">
+                                    <span class="badge-top">排行</span>
+                                    <span class="badge-bottom">效率 #42</span>
+                                </div>
+                                <div class="badge-item">
+                                    <span class="badge-top">开发商</span>
+                                    <span class="badge-bottom">Arcade</span>
+                                </div>
+                            </div>
+
+                            <!-- Screenshots Carousel -->
+                            <div class="store-screenshots-section">
+                                <h4>预览截图列表 (拖动可左右滑)</h4>
+                                <div class="store-screenshots-carousel">
+                                    <!-- Loaded generated canvas base64 dynamically as first screenshot -->
+                                    <div class="store-screenshot-item active-canvas-preview">
+                                        <img id="mock-store-screenshot-1" alt="截图预览">
+                                    </div>
+                                    <div class="store-screenshot-item">
+                                        <img src="images/IMG_7002.PNG" alt="截图预览">
+                                    </div>
+                                    <div class="store-screenshot-item">
+                                        <img src="images/留言.jpg" alt="截图预览">
+                                    </div>
+                                    <div class="store-screenshot-item">
+                                        <img src="images/标签.jpg" alt="截图预览">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Promo Text -->
+                            <div class="store-promo-section">
+                                <p class="store-promo-text mock-bind-promo">这是宣传文本内容示例，可无需发布版本随时更新。</p>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="store-description-section">
+                                <h4>简介</h4>
+                                <p class="store-desc-text mock-bind-desc">这是应用的详细介绍。关于如何可视化工关系网络以及时空信件服务...</p>
+                                <span class="store-more-btn">更多</span>
+                            </div>
+
+                            <!-- Extra store metadata details -->
+                            <div class="store-details-grid">
+                                <div class="detail-row">
+                                    <span class="detail-label">销售商</span>
+                                    <span class="detail-value">Arcade Development</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">大小</span>
+                                    <span class="detail-value">24.2 MB</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">类别</span>
+                                    <span class="detail-value">效率 / 社交</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">语言</span>
+                                    <span class="detail-value">简体中文, 英文</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">隐私政策</span>
+                                    <span class="detail-value" style="color: #2abac3; cursor:pointer;" onclick="document.querySelector('[data-tab=checklist]').click()">点击查看生成草案</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Tab 3 Preview: Privacy Policy & Compliance -->
+        <main class="preview-pane" id="preview-panel-checklist">
+            <div class="preview-header">
+                <h2>上架合规材料生成助手</h2>
+                <div class="preview-actions">
+                    <span class="resolution-tag" style="background:rgba(42,186,195,0.1); border-color:rgba(42,186,195,0.3); color:#2abac3;">合规文档自动构建</span>
+                    <span class="scale-tag">Markdown / HTML</span>
+                </div>
+            </div>
+
+            <div class="compliance-workspace">
+                <div class="policy-wizard">
+                    <h3>💡 快捷生成应用隐私政策 (Privacy Policy)</h3>
+                    <p class="section-desc">App Store 要求上架必须提供有效的隐私政策网址链接。由于 **SocialGraphy** 采用了 iCloud (CloudKit) 存储，不主动收集个人数据，我们可以一键生成以下极其标准且容易过审的政策。</p>
+                    
+                    <div class="wizard-options">
+                        <div class="form-group">
+                            <label for="policy-email">联系人邮箱</label>
+                            <input type="email" id="policy-email" value="support@socialgraphy.app">
+                        </div>
+                        <div class="form-group">
+                            <label>数据存储特性</label>
+                            <label class="checkbox-label" style="margin-top: 5px;">
+                                <input type="checkbox" id="policy-cloudkit" checked disabled>
+                                <span>使用苹果 iCloud/CloudKit 账户同步 (数据存放于用户个人iCloud)</span>
+                            </label>
+                            <label class="checkbox-label" style="margin-top: 5px;">
+                                <input type="checkbox" id="policy-no-share" checked disabled>
+                                <span>不收集、不共享、不转售任何用户个人人际关系网络数据</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="policy-box">
+                        <div class="policy-box-header">
+                            <span>隐私政策预览 (Markdown 格式)</span>
+                            <button class="btn-secondary" id="btn-copy-policy" style="width: auto; padding: 4px 12px; font-size: 11px;">📋 复制文本</button>
+                        </div>
+                        <textarea class="policy-text" id="policy-text-output" readonly></textarea>
+                    </div>
+                    
+                    <div class="help-box">
+                        <h4>如何托管这个隐私政策网址？</h4>
+                        <ol>
+                            <li>您可以直接在您的 GitHub 个人主页上创建一个名为 `privacy.md` 的仓库文件。</li>
+                            <li>或者把这段文本复制到 **Notion** 或任何博客平台中发布，并将发布的网址填入“元数据”里的隐私网址一栏。</li>
+                            <li>App 审核时，苹果会点击此链接检查，只需能公开打开且内容属实即可。</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="app.js?v=1.1"></script>
+</body>
+</html>
